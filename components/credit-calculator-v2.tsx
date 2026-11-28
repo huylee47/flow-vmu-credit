@@ -387,8 +387,8 @@ export function CreditCalculatorV2() {
     );
 
   return (
-    <div className="min-h-screen bg-background p-4 md:p-6">
-      <Tabs defaultValue="calculator" className="w-full">
+    <div className="min-h-screen w-full bg-background p-4 md:p-6">
+      <Tabs defaultValue="calculator" className="flex w-full min-w-0 max-w-none flex-col items-stretch">
         <TabsList className="mb-5 grid h-auto w-full max-w-md grid-cols-2">
           <TabsTrigger value="calculator" className="gap-2 py-2.5">
             <Calculator data-icon="inline-start" />
@@ -399,8 +399,8 @@ export function CreditCalculatorV2() {
             Lịch học
           </TabsTrigger>
         </TabsList>
-        <TabsContent value="calculator">
-          <div className="grid grid-cols-12 gap-6">
+        <TabsContent value="calculator" className="mt-0 w-full min-w-0 max-w-none">
+          <div className="grid w-full min-w-0 grid-cols-12 gap-6">
       {/* Main Content - Courses Table */}
       <div className="col-span-12 lg:col-span-8">
         {/* Courses by Semester */}
@@ -764,8 +764,8 @@ export function CreditCalculatorV2() {
           </div>
           </div>
         </TabsContent>
-        <TabsContent value="schedule" className="mt-0">
-          <Card className="overflow-hidden">
+        <TabsContent value="schedule" className="mt-0 w-full min-w-0 max-w-none">
+          <Card className="w-full min-w-0 overflow-hidden">
             <CardHeader className="border-b">
               <CardTitle>Lịch học các kỳ 2 và 3</CardTitle>
               <p className="text-sm text-muted-foreground">
