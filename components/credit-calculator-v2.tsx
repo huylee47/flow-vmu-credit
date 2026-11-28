@@ -5,6 +5,8 @@ import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { CalendarDays, Calculator } from "lucide-react";
 import {
   convertGrade,
   calculateGPA,
@@ -356,6 +358,10 @@ export function CreditCalculatorV2() {
   const totalCost = Math.max(0, totalBaseFee - DEDUCTION);
 
   const isElectiveLimitReached = completedElectiveCredits >= (creditSummary?.electiveCreditsRequired || 12);
+  const completedCourseCodes = courses
+    .filter((course) => selectedCourses.has(course.id) && grades.has(course.id))
+    .map((course) => course.courseCode);
+  const scheduleSrc = `/timetable.html?completed=${encodeURIComponent(completedCourseCodes.join(","))}`;
 
   if (loading)
     return (
@@ -381,7 +387,20 @@ export function CreditCalculatorV2() {
     );
 
   return (
-    <div className="grid grid-cols-12 gap-6 p-6 bg-background min-h-screen">
+    <div className="min-h-screen bg-background p-4 md:p-6">
+      <Tabs defaultValue="calculator" className="mx-auto w-full max-w-7xl">
+        <TabsList className="mb-5 grid h-auto w-full max-w-md grid-cols-2">
+          <TabsTrigger value="calculator" className="gap-2 py-2.5">
+            <Calculator data-icon="inline-start" />
+            Tính điểm
+          </TabsTrigger>
+          <TabsTrigger value="schedule" className="gap-2 py-2.5">
+            <CalendarDays data-icon="inline-start" />
+            Lịch học
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="calculator">
+          <div className="grid grid-cols-12 gap-6">
       {/* Main Content - Courses Table */}
       <div className="col-span-12 lg:col-span-8">
         {/* Courses by Semester */}
@@ -742,7 +761,28 @@ export function CreditCalculatorV2() {
             </div>
           </CardContent>
         </Card>
-      </div>
+          </div>
+          </div>
+        </TabsContent>
+        <TabsContent value="schedule" className="mt-0">
+          <Card className="overflow-hidden">
+            <CardHeader className="border-b">
+              <CardTitle>Lịch học các kỳ 2 và 3</CardTitle>
+              <p className="text-sm text-muted-foreground">
+                Môn đã được tick học và có điểm sẽ được gạch ngang trong lịch.
+              </p>
+            </CardHeader>
+            <CardContent className="p-0">
+              <iframe
+                key={scheduleSrc}
+                src={scheduleSrc}
+                title="Thời khóa biểu Kỳ 2 và Kỳ 3 năm học 2026–2027"
+                className="h-[78vh] min-h-[620px] w-full border-0 bg-white"
+              />
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
