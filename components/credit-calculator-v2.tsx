@@ -388,7 +388,7 @@ export function CreditCalculatorV2() {
 
   return (
     <div className="min-h-screen bg-background p-4 md:p-6">
-      <Tabs defaultValue="calculator" className="mx-auto w-full max-w-7xl">
+      <Tabs defaultValue="calculator" className="w-full">
         <TabsList className="mb-5 grid h-auto w-full max-w-md grid-cols-2">
           <TabsTrigger value="calculator" className="gap-2 py-2.5">
             <Calculator data-icon="inline-start" />
