@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTheme } from "next-themes";
 import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -70,6 +71,7 @@ const getHighestFeeForCourse = (
 
 export function CreditCalculatorV2() {
   const reduce = useReducedMotion();
+  const { resolvedTheme } = useTheme();
   const [userId, setUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [courses, setCourses] = useState<Course[]>([]);
@@ -361,7 +363,7 @@ export function CreditCalculatorV2() {
   const completedCourseCodes = courses
     .filter((course) => selectedCourses.has(course.id) && grades.has(course.id))
     .map((course) => course.courseCode);
-  const scheduleSrc = `/timetable.html?completed=${encodeURIComponent(completedCourseCodes.join(","))}`;
+  const scheduleSrc = `/timetable.html?completed=${encodeURIComponent(completedCourseCodes.join(","))}&theme=${resolvedTheme ?? "system"}`;
 
   if (loading)
     return (
@@ -777,7 +779,7 @@ export function CreditCalculatorV2() {
                 key={scheduleSrc}
                 src={scheduleSrc}
                 title="Thời khóa biểu Kỳ 2 và Kỳ 3 năm học 2026–2027"
-                className="h-[78vh] min-h-[620px] w-full border-0 bg-white"
+                className="h-[78vh] min-h-[620px] w-full border-0 bg-background"
               />
             </CardContent>
           </Card>
