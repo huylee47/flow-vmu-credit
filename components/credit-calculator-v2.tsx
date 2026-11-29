@@ -391,12 +391,21 @@ export function CreditCalculatorV2() {
   return (
     <div className="min-h-screen w-full bg-background p-4 md:p-6">
       <Tabs defaultValue="calculator" className="flex w-full min-w-0 max-w-none flex-col items-stretch">
-        <TabsList className="mb-5 grid h-auto w-full max-w-md grid-cols-2">
-          <TabsTrigger value="calculator" className="gap-2 py-2.5">
+        <TabsList
+          aria-label="Chọn chế độ xem"
+          className="mb-5 grid min-h-11 h-auto w-full max-w-md grid-cols-2 rounded-xl border border-border bg-muted/70 p-1"
+        >
+          <TabsTrigger
+            value="calculator"
+            className="min-h-10 gap-2 rounded-lg py-2.5 text-foreground/80 hover:bg-background/70 data-active:bg-primary data-active:text-primary-foreground dark:data-active:bg-primary dark:data-active:text-primary-foreground data-active:shadow-sm"
+          >
             <Calculator data-icon="inline-start" />
             Tính điểm
           </TabsTrigger>
-          <TabsTrigger value="schedule" className="gap-2 py-2.5">
+          <TabsTrigger
+            value="schedule"
+            className="min-h-10 gap-2 rounded-lg py-2.5 text-foreground/80 hover:bg-background/70 data-active:bg-primary data-active:text-primary-foreground dark:data-active:bg-primary dark:data-active:text-primary-foreground data-active:shadow-sm"
+          >
             <CalendarDays data-icon="inline-start" />
             Lịch học
           </TabsTrigger>
