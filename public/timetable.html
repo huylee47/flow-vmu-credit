@@ -1,4 +1,5 @@
 <!doctype html>
+<script>document.addEventListener("DOMContentLoaded",()=>{const renumberVisibleRows=()=>[...document.querySelectorAll("#weeklyView tbody tr:not([hidden])")].forEach((row,index)=>{row.cells[0].textContent=String(index+1)});["search","filter"].forEach(id=>document.getElementById(id)?.addEventListener("input",renumberVisibleRows));document.getElementById("filter")?.addEventListener("change",renumberVisibleRows);document.querySelectorAll("[data-class-filter]").forEach(button=>button.addEventListener("click",renumberVisibleRows));renumberVisibleRows()});</script>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tổng hợp thời khóa biểu Kỳ 2 và Kỳ 3 - 2026–2027</title>
 <style>
