@@ -51,7 +51,6 @@ const DEFAULT_FEE_OLD = 755000; // Default old fee
 const DEFAULT_FEE_TIER1 = 815000; // Default tier 1
 const DEFAULT_FEE_TIER2 = 0; // TBD
 const DEFAULT_FEE_TIER3 = 0; // TBD
-const DEDUCTION = 10200000;
 
 // Get highest priority fee for a course (Tier 3 > Tier 2 > Tier 1 > Fee Old > Default)
 const getHighestFeeForCourse = (
@@ -357,7 +356,6 @@ export function CreditCalculatorV2() {
   const uncompletedElectiveFee = electiveRemaining * DEFAULT_FEE_OLD;
 
   const totalBaseFee = uncompletedMandatoryFee + uncompletedElectiveFee;
-  const totalCost = Math.max(0, totalBaseFee - DEDUCTION);
 
   const isElectiveLimitReached = completedElectiveCredits >= (creditSummary?.electiveCreditsRequired || 12);
   const completedCourseCodes = courses
@@ -744,30 +742,12 @@ export function CreditCalculatorV2() {
               <span className="text-xl font-bold">{totalRemaining}</span>
             </div>
 
-            <div className="flex justify-between items-center">
-              <span className="text-sm text-muted-foreground">
-                Học phí dự kiến:
-              </span>
-              <span className="font-medium">
-                ~ {totalBaseFee.toLocaleString("vi-VN")}đ
-              </span>
-            </div>
-
-            <div className="flex justify-between items-center">
-              <span className="text-sm text-muted-foreground">
-                Khấu trừ (Lệ phí):
-              </span>
-              <span className="font-medium text-green-600">
-                -{DEDUCTION.toLocaleString("vi-VN")}đ
-              </span>
-            </div>
-
             <div className="border-t pt-3 flex justify-between items-end">
               <span className="text-sm text-muted-foreground font-medium">
-                Phải thanh toán dự kiến:
+                Học phí còn phải đóng dự kiến:
               </span>
               <span className="text-2xl font-bold text-primary">
-               ~ {totalCost.toLocaleString("vi-VN")}đ
+                ~ {totalBaseFee.toLocaleString("vi-VN")}đ
               </span>
             </div>
           </CardContent>
